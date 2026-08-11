@@ -23,3 +23,12 @@ Lots of useeful stuff [here](https://gist.github.com/eyecatchup/0757b3d8b989fe43
 
 
 ## Video commands
+
+### Convert video to gif
+```ps
+# First create a palette file
+ffmpeg -i vid.mp4 -vf "fps=5,scale=640:-1:flags=lanczos,palettegen" -y palette.png
+
+# And use that to set gif colours
+ffmpeg -i vid.mp4 -i palette.png -lavfi "fps=10,scale=640:-1:flags=lanczos,paletteuse" -an -y vid.gif
+```
