@@ -17,6 +17,8 @@
 `ffmpeg -i in.flac -vn -ac 2 -b:a 320k out.mp3`
 
 ### Set title and track number metadata
+Lots of useeful stuff [here](https://gist.github.com/eyecatchup/0757b3d8b989fe433979db2ea7d95a01).
+
 `ffmpeg -i in.mp3 -c:a copy -metadata title={title} -metadata track={#} out.mp3`
 
 
