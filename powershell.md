@@ -33,6 +33,15 @@ gci -Recurse *.md | sls "^#\s"
 ```
 
 
+Rename bandcamp compilation filenames to `[number] [artist] - [title].aiff` from `[artist] [album] - [number] [title].aiff` (remove `-WhatIf` to actually do it)
+```ps
+gci -File -Filter '*.aiff' | % {
+  if ($_.Name -match '^(?<prefix>.+) [album]- (?<number>\d{2}) (?<suffix>.+\.aiff)$') {
+          $newName = "$($Matches.number) $($Matches.prefix) - $($Matches.suffix)"
+          Rename-Item -LiteralPath $_.FullName -NewName $newName -WhatIf}}
+```
+
+
 ## Hash tables
 See [here](https://learn.microsoft.com/en-us/powershell/scripting/learn/deep-dives/everything-about-hashtable?view=powershell-7.6) for lots of detail.
 ```ps
